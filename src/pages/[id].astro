@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/base.astro'
+import {getCollection} from "astro:content"
+
+export async function getStaticPaths(){
+  const countries = await getCollection('countries')
+
+  return countries.map(({id, data}: any) => {
+    return {
+      params: {id},
+      props: {country: data}
+    }
+  })
+}
+
+const {country} = Astro.props
+---
+
+<Layout>
+  <h1>Hello from Details</h1>
+  <div><a href="/">Back</a></div>
+  <pre>{JSON.stringify(country, null, 2)}</pre>
+</Layout>

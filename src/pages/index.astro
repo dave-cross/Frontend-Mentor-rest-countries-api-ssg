@@ -1,16 +1,19 @@
 ---
+import Layout from '../layouts/base.astro'
 
+const result = await fetch("https://restcountries.com/v3.1/all?fields=flags,name,cca2,cca3,population,region,capital")
+
+if (!result.ok){
+	console.error(result)
+}
+
+const countries: any[] = await result.json()
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+
+<Layout>
+	<h1>Hello, again!</h1>
+	{countries.map((country) => (
+		<h2><a href={country.cca2.toLowerCase()}>{country.name.common}</a></h2>
+	))}
+</Layout>
